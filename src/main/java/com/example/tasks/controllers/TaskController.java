@@ -20,16 +20,24 @@ public class TaskController {
         this.taskService = taskService;
     }
 
-    @GetMapping
-    public List<Task> list(@RequestParam(required = false) Boolean done) {
-       return taskService.list(done);
+    @GetMapping(params = "done")
+    public List<Task> listByDone(@RequestParam Boolean done) {
+        return taskService.list(done);
     }
+
+    @GetMapping(params = "title")
+    public List<Task> listByTitle(@RequestParam String title) {
+        return taskService.list(title);
+    }
+     
+
 
     @GetMapping("/{id}")
     public ResponseEntity<Task> taskById(@PathVariable Long id) {
         Task task= taskService.showTask(id);
         return ResponseEntity.ok(task);
     }
+    
 
     @PostMapping
     public ResponseEntity<Task> create(@RequestBody @Valid CreateTaskDTO dto) {

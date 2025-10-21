@@ -18,6 +18,11 @@ public class TaskService {
         return (done == null) ? taskRepository.findAll() : taskRepository.findByDone(done);
     }
 
+    public List<Task> list(String title) {
+        return (title == null) ? taskRepository.findAll() : taskRepository.findByTitleContaining(title);
+    }
+
+
     public Task showTask(Long id) {
         return taskRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Task not found"));
     }
